@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NaturaGlow — Ritual Skincare</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#FFFFFF',
+            surface: '#F4F6F1',
+            border: '#E5E5E5',
+            muted: '#71717A',
+            brand: { DEFAULT: '#D1D8C4', light: '#F0F4EE', muted: '#F4F6F1', dark: '#A8B89A' },
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Syne', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="grain bg-brand-light text-neutral-900 antialiased">
+
+  <header class="site-header fixed top-0 inset-x-0 z-50">
+    <nav class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="flex items-center justify-between h-16 lg:h-[72px]">
+        <a href="index.html" class="font-display text-lg font-bold tracking-tight">NaturaGlow</a>
+        <div class="hidden md:flex items-center gap-10 absolute left-1/2 -translate-x-1/2">
+          <a href="index.html" class="text-sm font-medium text-neutral-900">Home</a>
+          <a href="shop.html" class="text-sm text-muted hover:text-neutral-900 transition-colors">Shop</a>
+          <a href="products.html" class="text-sm text-muted hover:text-neutral-900 transition-colors">Products</a>
+          <a href="about.html" class="text-sm text-muted hover:text-neutral-900 transition-colors">About</a>
+          <a href="contact.html" class="text-sm text-muted hover:text-neutral-900 transition-colors">Contact</a>
+        </div>
+        <div class="flex items-center gap-4">
+          <button class="text-muted hover:text-neutral-900 transition-colors hidden sm:block" aria-label="Search"><i data-lucide="search" class="w-5 h-5"></i></button>
+          <a href="shop.html" class="relative text-muted hover:text-neutral-900 transition-colors" aria-label="Cart">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span class="absolute -top-1.5 -right-1.5 w-4 h-4 bg-neutral-900 text-white text-[10px] font-semibold rounded-full flex items-center justify-center">2</span>
+          </a>
+          <button id="mobile-menu-btn" class="md:hidden text-neutral-900" aria-label="Menu"><i data-lucide="menu" class="w-5 h-5"></i></button>
+        </div>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden pb-4 border-t border-border">
+        <div class="flex flex-col gap-3 pt-4">
+          <a href="index.html" class="text-sm">Home</a>
+          <a href="shop.html" class="text-sm text-muted">Shop</a>
+          <a href="products.html" class="text-sm text-muted">Products</a>
+          <a href="about.html" class="text-sm text-muted">About</a>
+          <a href="contact.html" class="text-sm text-muted">Contact</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="bg-brand-light pt-24 lg:pt-0 lg:min-h-screen lg:flex lg:items-center">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 w-full">
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <div class="py-8 lg:py-20">
+            <p class="text-brand-dark text-xs font-medium tracking-[0.25em] uppercase mb-6 reveal">Est. 2018 · Clean Beauty</p>
+            <h1 class="font-display text-[52px] sm:text-6xl lg:text-[80px] font-bold leading-[0.95] tracking-tight reveal reveal-delay-1">
+              Skin,<br>reimagined.
+            </h1>
+            <div class="accent-line my-8 reveal reveal-delay-2"></div>
+            <p class="text-muted text-base lg:text-lg leading-relaxed max-w-md reveal reveal-delay-2">
+              Laboratory-grade botanicals. Zero compromise. Formulas that transform your skin in 14 days — or your money back.
+            </p>
+            <div class="flex flex-wrap gap-4 mt-10 reveal reveal-delay-3">
+              <a href="shop.html" class="btn-primary inline-flex items-center gap-2 text-sm font-semibold px-7 py-3.5 rounded-full">
+                Explore Collection
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a href="about.html" class="btn-ghost inline-flex items-center text-sm font-medium px-7 py-3.5 rounded-full">
+                Our Story
+              </a>
+            </div>
+            <div class="grid grid-cols-3 gap-8 mt-14 lg:mt-20 max-w-lg reveal reveal-delay-3">
+              <div>
+                <p class="font-display text-3xl lg:text-4xl font-bold text-brand-dark">10M+</p>
+                <p class="text-xs text-muted mt-1 uppercase tracking-wider">Customers</p>
+              </div>
+              <div>
+                <p class="font-display text-3xl lg:text-4xl font-bold">4.9</p>
+                <p class="text-xs text-muted mt-1 uppercase tracking-wider">Avg Rating</p>
+              </div>
+              <div>
+                <p class="font-display text-3xl lg:text-4xl font-bold">100%</p>
+                <p class="text-xs text-muted mt-1 uppercase tracking-wider">Natural</p>
+              </div>
+            </div>
+          </div>
+          <div class="reveal reveal-delay-1 rounded-xl overflow-hidden border border-border aspect-[4/5] lg:aspect-auto lg:h-[min(85vh,720px)]">
+            <img src="images/hero-serum.jpg" alt="NaturaGlow skincare" class="w-full h-full object-cover">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <section class="border-y border-border py-4 overflow-hidden bg-surface">
+      <div class="marquee-track">
+        <div class="flex items-center gap-12 px-6 text-sm text-muted uppercase tracking-[0.2em] whitespace-nowrap">
+          <span>Organic Certified</span><span class="text-brand-dark">·</span>
+          <span>Cruelty Free</span><span class="text-brand-dark">·</span>
+          <span>Dermatologist Tested</span><span class="text-brand-dark">·</span>
+          <span>Carbon Neutral Shipping</span><span class="text-brand-dark">·</span>
+          <span>30-Day Guarantee</span><span class="text-brand-dark">·</span>
+          <span>Organic Certified</span><span class="text-brand-dark">·</span>
+          <span>Cruelty Free</span><span class="text-brand-dark">·</span>
+          <span>Dermatologist Tested</span><span class="text-brand-dark">·</span>
+          <span>Carbon Neutral Shipping</span><span class="text-brand-dark">·</span>
+          <span>30-Day Guarantee</span><span class="text-brand-dark">·</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Products -->
+    <section class="py-24 lg:py-32 bg-white">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14 reveal">
+          <div>
+            <p class="text-brand-dark text-xs font-medium tracking-[0.2em] uppercase mb-3">The Collection</p>
+            <h2 class="font-display text-4xl lg:text-5xl font-bold tracking-tight">Best sellers</h2>
+          </div>
+          <a href="shop.html" class="text-sm text-muted hover:text-brand-dark transition-colors inline-flex items-center gap-1">
+            View all products <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <div class="grid lg:grid-cols-12 lg:grid-rows-2 gap-4 lg:gap-5">
+          <!-- Featured large -->
+          <a href="shop.html" class="product-card reveal lg:col-span-7 lg:row-span-2 relative group block border border-border rounded-lg overflow-hidden bg-surface">
+            <div class="img-frame aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[520px]">
+              <img src="images/serum.jpg" alt="Revitalizing Face Serum" class="product-card-img w-full h-full object-cover">
+            </div>
+            <div class="p-6 lg:p-8 lg:absolute lg:bottom-0 lg:inset-x-0 bg-surface border-t border-border">
+              <p class="text-brand-dark text-xs uppercase tracking-wider mb-2">Bestseller</p>
+              <h3 class="font-display text-2xl lg:text-3xl font-bold">Revitalizing Face Serum</h3>
+              <p class="text-muted text-sm mt-2 max-w-sm">Vitamin C + botanical antioxidants for luminous, youthful skin.</p>
+              <p class="mt-4 font-semibold text-lg">$45.00</p>
+            </div>
+          </a>
+
+          <a href="shop.html" class="product-card reveal reveal-delay-1 lg:col-span-5 group block border border-border rounded-lg overflow-hidden bg-surface">
+            <div class="img-frame aspect-[4/3]">
+              <img src="images/cream.jpg" alt="Hydration Boost Cream" class="product-card-img w-full h-full object-cover">
+            </div>
+            <div class="p-5">
+              <h3 class="font-display text-lg font-bold">Hydration Boost Cream</h3>
+              <div class="flex items-center justify-between mt-3">
+                <p class="text-muted text-sm">Deep moisture repair</p>
+                <p class="font-semibold">$39</p>
+              </div>
+            </div>
+          </a>
+
+          <a href="shop.html" class="product-card reveal reveal-delay-2 lg:col-span-5 group block border border-border rounded-lg overflow-hidden bg-surface">
+            <div class="img-frame aspect-[4/3]">
+              <img src="images/cleansing-oil.jpg" alt="Gentle Cleansing Oil" class="product-card-img w-full h-full object-cover">
+            </div>
+            <div class="p-5">
+              <h3 class="font-display text-lg font-bold">Gentle Cleansing Oil</h3>
+              <div class="flex items-center justify-between mt-3">
+                <p class="text-muted text-sm">Makeup melting cleanse</p>
+                <p class="font-semibold">$32</p>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Philosophy -->
+    <section class="py-24 lg:py-32 border-t border-border">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <div class="img-frame rounded-lg aspect-[4/5] reveal">
+            <img src="images/skincare-set.jpg" alt="NaturaGlow products" class="w-full h-full object-cover">
+          </div>
+          <div class="reveal reveal-delay-1">
+            <p class="text-brand-dark text-xs font-medium tracking-[0.2em] uppercase mb-4">Philosophy</p>
+            <h2 class="font-display text-4xl lg:text-[44px] font-bold leading-tight tracking-tight">
+              Nature's intelligence.<br>Science's precision.
+            </h2>
+            <p class="text-muted leading-relaxed mt-6">
+              Every formula begins in the soil — organic farms across three continents — and ends in a lab where dermatologists validate every batch. No fillers. No fragrance masks. Just ingredients that work.
+            </p>
+            <ul class="mt-10 space-y-5">
+              <li class="flex gap-4 items-start">
+                <span class="w-8 h-8 rounded-md bg-surface border border-border flex items-center justify-center flex-shrink-0"><i data-lucide="leaf" class="w-4 h-4 text-brand-dark"></i></span>
+                <div><p class="font-medium text-sm">100% Natural Origin</p><p class="text-muted text-sm mt-0.5">Botanical extracts, cold-pressed oils, zero synthetics.</p></div>
+              </li>
+              <li class="flex gap-4 items-start">
+                <span class="w-8 h-8 rounded-md bg-surface border border-border flex items-center justify-center flex-shrink-0"><i data-lucide="flask-conical" class="w-4 h-4 text-brand-dark"></i></span>
+                <div><p class="font-medium text-sm">Clinically Proven</p><p class="text-muted text-sm mt-0.5">Visible results in 14 days, tested on all skin types.</p></div>
+              </li>
+              <li class="flex gap-4 items-start">
+                <span class="w-8 h-8 rounded-md bg-surface border border-border flex items-center justify-center flex-shrink-0"><i data-lucide="heart" class="w-4 h-4 text-brand-dark"></i></span>
+                <div><p class="font-medium text-sm">Planet First</p><p class="text-muted text-sm mt-0.5">Recyclable glass, carbon-neutral shipping, cruelty-free.</p></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 lg:py-32 bg-surface border-y border-border">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="text-center mb-14 reveal">
+          <p class="text-brand-dark text-xs font-medium tracking-[0.2em] uppercase mb-3">Reviews</p>
+          <h2 class="font-display text-4xl lg:text-5xl font-bold">Loved by millions</h2>
+        </div>
+
+        <div class="hidden lg:grid lg:grid-cols-3 gap-5">
+          <blockquote class="reveal border border-border rounded-lg p-8 bg-white">
+            <div class="flex gap-0.5 mb-5"><i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i></div>
+            <p class="font-display text-xl font-semibold leading-snug">"Transformed my skin in two weeks."</p>
+            <p class="text-muted text-sm mt-4 leading-relaxed">I've cycled through dozens of brands. NaturaGlow is the first where strangers comment on my glow.</p>
+            <footer class="mt-6 pt-6 border-t border-border"><p class="text-sm font-medium">Sarah Mitchell</p><p class="text-xs text-muted">New York</p></footer>
+          </blockquote>
+          <blockquote class="reveal reveal-delay-1 border border-border rounded-lg p-8 bg-white">
+            <div class="flex gap-0.5 mb-5"><i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i></div>
+            <p class="font-display text-xl font-semibold leading-snug">"The only cream that fixed my dryness."</p>
+            <p class="text-muted text-sm mt-4 leading-relaxed">Hydration Boost changed everything. Supple all day, cruelty-free — exactly what I wanted.</p>
+            <footer class="mt-6 pt-6 border-t border-border"><p class="text-sm font-medium">Emily Chen</p><p class="text-xs text-muted">San Francisco</p></footer>
+          </blockquote>
+          <blockquote class="reveal reveal-delay-2 border border-border rounded-lg p-8 bg-white">
+            <div class="flex gap-0.5 mb-5"><i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i></div>
+            <p class="font-display text-xl font-semibold leading-snug">"Sensitive skin approved."</p>
+            <p class="text-muted text-sm mt-4 leading-relaxed">Zero irritation, pure results. The serum gave me a radiance I didn't think was possible.</p>
+            <footer class="mt-6 pt-6 border-t border-border"><p class="text-sm font-medium">Jessica Rivera</p><p class="text-xs text-muted">Austin</p></footer>
+          </blockquote>
+        </div>
+
+        <div class="lg:hidden overflow-hidden">
+          <div id="testimonial-track" class="testimonial-track flex">
+            <div data-testimonial-card class="w-full flex-shrink-0 px-1">
+              <blockquote class="border border-border rounded-lg p-7 bg-white">
+                <p class="font-display text-lg font-semibold">"Transformed my skin in two weeks."</p>
+                <p class="text-muted text-sm mt-3">NaturaGlow is the first where strangers comment on my glow.</p>
+                <p class="text-sm font-medium mt-5">Sarah Mitchell</p>
+              </blockquote>
+            </div>
+            <div data-testimonial-card class="w-full flex-shrink-0 px-1">
+              <blockquote class="border border-border rounded-lg p-7 bg-white">
+                <p class="font-display text-lg font-semibold">"The only cream that fixed my dryness."</p>
+                <p class="text-muted text-sm mt-3">Hydration Boost changed everything for my skin.</p>
+                <p class="text-sm font-medium mt-5">Emily Chen</p>
+              </blockquote>
+            </div>
+            <div data-testimonial-card class="w-full flex-shrink-0 px-1">
+              <blockquote class="border border-border rounded-lg p-7 bg-white">
+                <p class="font-display text-lg font-semibold">"Sensitive skin approved."</p>
+                <p class="text-muted text-sm mt-3">Zero irritation, pure results from the serum.</p>
+                <p class="text-sm font-medium mt-5">Jessica Rivera</p>
+              </blockquote>
+            </div>
+          </div>
+          <div class="flex items-center justify-center gap-3 mt-8">
+            <button id="testimonial-prev" class="w-9 h-9 rounded-md border border-border flex items-center justify-center" aria-label="Previous"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+            <div class="flex gap-2">
+              <button data-testimonial-dot class="w-2 h-2 rounded-full bg-neutral-300" aria-label="1"></button>
+              <button data-testimonial-dot class="w-2 h-2 rounded-full bg-neutral-300" aria-label="2"></button>
+              <button data-testimonial-dot class="w-2 h-2 rounded-full bg-neutral-300" aria-label="3"></button>
+            </div>
+            <button id="testimonial-next" class="w-9 h-9 rounded-md border border-border flex items-center justify-center" aria-label="Next"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-24 lg:py-32">
+      <div class="max-w-3xl mx-auto px-6 lg:px-10 reveal">
+        <div class="text-center mb-12">
+          <p class="text-brand-dark text-xs font-medium tracking-[0.2em] uppercase mb-3">FAQ</p>
+          <h2 class="font-display text-4xl font-bold">Questions answered</h2>
+        </div>
+        <div class="divide-y divide-border border-y border-border">
+          <div data-faq-item class="py-5">
+            <button data-faq-toggle class="w-full flex items-center justify-between text-left gap-4">
+              <span class="text-sm font-medium">Are your products suitable for sensitive skin?</span>
+              <i data-faq-icon data-lucide="plus" class="w-4 h-4 text-muted flex-shrink-0 transition-transform duration-150"></i>
+            </button>
+            <div data-faq-content class="hidden mt-3 text-sm text-muted leading-relaxed">Yes. All formulas are dermatologist-tested, fragrance-free, and free from parabens and harsh chemicals.</div>
+          </div>
+          <div data-faq-item class="py-5">
+            <button data-faq-toggle class="w-full flex items-center justify-between text-left gap-4">
+              <span class="text-sm font-medium">How long does shipping take?</span>
+              <i data-faq-icon data-lucide="plus" class="w-4 h-4 text-muted flex-shrink-0 transition-transform duration-150"></i>
+            </button>
+            <div data-faq-content class="hidden mt-3 text-sm text-muted leading-relaxed">3–5 business days standard. Free shipping on orders over $50.</div>
+          </div>
+          <div data-faq-item class="py-5">
+            <button data-faq-toggle class="w-full flex items-center justify-between text-left gap-4">
+              <span class="text-sm font-medium">What is your return policy?</span>
+              <i data-faq-icon data-lucide="plus" class="w-4 h-4 text-muted flex-shrink-0 transition-transform duration-150"></i>
+            </button>
+            <div data-faq-content class="hidden mt-3 text-sm text-muted leading-relaxed">30-day satisfaction guarantee. Full refund or exchange, no questions asked.</div>
+          </div>
+          <div data-faq-item class="py-5">
+            <button data-faq-toggle class="w-full flex items-center justify-between text-left gap-4">
+              <span class="text-sm font-medium">Are ingredients really organic?</span>
+              <i data-faq-icon data-lucide="plus" class="w-4 h-4 text-muted flex-shrink-0 transition-transform duration-150"></i>
+            </button>
+            <div data-faq-content class="hidden mt-3 text-sm text-muted leading-relaxed">Over 95% certified organic. Full ingredient transparency on every label.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-32 lg:py-40 bg-brand-light">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 text-center reveal">
+        <h2 class="font-display text-5xl lg:text-7xl font-bold tracking-tight leading-none">Start your<br>ritual.</h2>
+        <p class="text-muted mt-6 max-w-md mx-auto">Join 10 million people who've made NaturaGlow part of their daily skin ceremony.</p>
+        <a href="shop.html" class="btn-primary inline-flex items-center gap-2 text-sm font-semibold px-8 py-4 rounded-full mt-10">
+          Shop the Collection
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-border py-14 bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <div>
+          <p class="font-display text-lg font-bold mb-3">NaturaGlow</p>
+          <p class="text-sm text-muted leading-relaxed">Premium botanical skincare for the modern ritual.</p>
+        </div>
+        <div>
+          <p class="text-xs font-medium uppercase tracking-wider text-muted mb-4">Shop</p>
+          <ul class="space-y-2 text-sm text-muted">
+            <li><a href="shop.html" class="hover:text-neutral-900 transition-colors">All Products</a></li>
+            <li><a href="products.html" class="hover:text-neutral-900 transition-colors">Collections</a></li>
+            <li><a href="shop.html" class="hover:text-neutral-900 transition-colors">Best Sellers</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-xs font-medium uppercase tracking-wider text-muted mb-4">Company</p>
+          <ul class="space-y-2 text-sm text-muted">
+            <li><a href="about.html" class="hover:text-neutral-900 transition-colors">About</a></li>
+            <li><a href="contact.html" class="hover:text-neutral-900 transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-xs font-medium uppercase tracking-wider text-muted mb-4">Newsletter</p>
+          <form class="flex gap-2">
+            <input type="email" placeholder="Email" class="flex-1 px-3 py-2 rounded-md bg-white border border-border text-sm placeholder:text-muted focus:outline-none focus:border-brand-dark">
+            <button type="submit" class="btn-primary px-4 py-2 rounded-full text-sm font-semibold">Join</button>
+          </form>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row items-center justify-between pt-8 border-t border-border gap-4">
+        <p class="text-xs text-muted">&copy; 2026 NaturaGlow</p>
+        <div class="flex gap-5">
+          <a href="#" class="text-muted hover:text-neutral-900 transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+          <a href="#" class="text-muted hover:text-neutral-900 transition-colors"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

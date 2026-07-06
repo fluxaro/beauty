@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — NaturaGlow</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { bg: '#FFFFFF', surface: '#F4F6F1', border: '#E5E5E5', muted: '#71717A', brand: { DEFAULT: '#D1D8C4', light: '#F0F4EE', muted: '#F4F6F1', dark: '#A8B89A' } }, fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Syne', 'system-ui', 'sans-serif'] } } } };
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="grain bg-brand-light text-neutral-900 antialiased">
+  <header class="site-header fixed top-0 inset-x-0 z-50 scrolled">
+    <nav class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="font-display text-lg font-bold">NaturaGlow</a>
+        <div class="hidden md:flex items-center gap-10 absolute left-1/2 -translate-x-1/2">
+          <a href="index.html" class="text-sm text-muted hover:text-neutral-900">Home</a>
+          <a href="shop.html" class="text-sm text-muted hover:text-neutral-900">Shop</a>
+          <a href="products.html" class="text-sm text-muted hover:text-neutral-900">Products</a>
+          <a href="about.html" class="text-sm text-muted hover:text-neutral-900">About</a>
+          <a href="contact.html" class="text-sm text-neutral-900">Contact</a>
+        </div>
+        <button id="mobile-menu-btn" class="md:hidden"><i data-lucide="menu" class="w-5 h-5"></i></button>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden pb-4 border-t border-border"><div class="flex flex-col gap-3 pt-4 text-sm text-muted"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="products.html">Products</a><a href="about.html">About</a><a href="contact.html" class="text-neutral-900">Contact</a></div></div>
+    </nav>
+  </header>
+
+  <main class="pt-16">
+    <section class="page-hero-bg py-20 lg:py-28 border-b border-border">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <p class="text-brand-dark text-xs font-medium tracking-[0.2em] uppercase mb-4">Contact</p>
+        <h1 class="font-display text-5xl lg:text-6xl font-bold">Get in touch</h1>
+        <p class="text-muted mt-4">Questions about products, orders, or partnerships — we're here.</p>
+      </div>
+    </section>
+
+    <section class="py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-2 gap-16">
+        <form class="reveal space-y-5">
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div><label class="text-xs text-muted uppercase tracking-wider mb-2 block">First Name</label><input type="text" class="w-full px-4 py-3 rounded-full bg-surface border border-border text-sm focus:outline-none focus:border-brand-dark" placeholder="Jane"></div>
+            <div><label class="text-xs text-muted uppercase tracking-wider mb-2 block">Last Name</label><input type="text" class="w-full px-4 py-3 rounded-full bg-surface border border-border text-sm focus:outline-none focus:border-brand-dark" placeholder="Doe"></div>
+          </div>
+          <div><label class="text-xs text-muted uppercase tracking-wider mb-2 block">Email</label><input type="email" class="w-full px-4 py-3 rounded-full bg-surface border border-border text-sm focus:outline-none focus:border-brand-dark" placeholder="jane@example.com"></div>
+          <div><label class="text-xs text-muted uppercase tracking-wider mb-2 block">Subject</label>
+            <select class="w-full px-4 py-3 rounded-full bg-surface border border-border text-sm focus:outline-none focus:border-brand-dark">
+              <option>General Inquiry</option><option>Order Support</option><option>Wholesale</option>
+            </select>
+          </div>
+          <div><label class="text-xs text-muted uppercase tracking-wider mb-2 block">Message</label><textarea rows="5" class="w-full px-4 py-3 rounded-full bg-surface border border-border text-sm focus:outline-none focus:border-brand-dark resize-none" placeholder="How can we help?"></textarea></div>
+          <button type="submit" class="btn-primary text-sm font-semibold px-8 py-3.5 rounded-full">Send Message</button>
+        </form>
+
+        <div class="reveal reveal-delay-1 space-y-8">
+          <div class="flex gap-4"><span class="w-10 h-10 rounded-full bg-surface border border-border flex items-center justify-center flex-shrink-0"><i data-lucide="mail" class="w-4 h-4 text-brand-dark"></i></span><div><p class="font-medium text-sm">Email</p><p class="text-muted text-sm mt-1">hello@naturaglow.com</p></div></div>
+          <div class="flex gap-4"><span class="w-10 h-10 rounded-full bg-surface border border-border flex items-center justify-center flex-shrink-0"><i data-lucide="phone" class="w-4 h-4 text-brand-dark"></i></span><div><p class="font-medium text-sm">Phone</p><p class="text-muted text-sm mt-1">+1 (800) 555-0198</p><p class="text-muted text-xs">Mon–Fri, 9am–6pm EST</p></div></div>
+          <div class="flex gap-4"><span class="w-10 h-10 rounded-full bg-surface border border-border flex items-center justify-center flex-shrink-0"><i data-lucide="map-pin" class="w-4 h-4 text-brand-dark"></i></span><div><p class="font-medium text-sm">Studio</p><p class="text-muted text-sm mt-1">2847 Green Valley Road<br>Portland, OR 97201</p></div></div>
+          <div class="img-frame rounded-lg aspect-video mt-4"><img src="images/body-lotion.jpg" alt="" class="w-full h-full object-cover"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-border py-10"><div class="max-w-7xl mx-auto px-6 lg:px-10 text-sm text-muted"><p>&copy; 2026 NaturaGlow</p></div></footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

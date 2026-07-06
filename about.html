@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — NaturaGlow</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { bg: '#FFFFFF', surface: '#F4F6F1', border: '#E5E5E5', muted: '#71717A', brand: { DEFAULT: '#D1D8C4', light: '#F0F4EE', muted: '#F4F6F1', dark: '#A8B89A' } }, fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Syne', 'system-ui', 'sans-serif'] } } } };
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="grain bg-brand-light text-neutral-900 antialiased">
+  <header class="site-header fixed top-0 inset-x-0 z-50 scrolled">
+    <nav class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="font-display text-lg font-bold">NaturaGlow</a>
+        <div class="hidden md:flex items-center gap-10 absolute left-1/2 -translate-x-1/2">
+          <a href="index.html" class="text-sm text-muted hover:text-neutral-900">Home</a>
+          <a href="shop.html" class="text-sm text-muted hover:text-neutral-900">Shop</a>
+          <a href="products.html" class="text-sm text-muted hover:text-neutral-900">Products</a>
+          <a href="about.html" class="text-sm text-neutral-900">About</a>
+          <a href="contact.html" class="text-sm text-muted hover:text-neutral-900">Contact</a>
+        </div>
+        <button id="mobile-menu-btn" class="md:hidden"><i data-lucide="menu" class="w-5 h-5"></i></button>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden pb-4 border-t border-border"><div class="flex flex-col gap-3 pt-4 text-sm text-muted"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="products.html">Products</a><a href="about.html" class="text-neutral-900">About</a><a href="contact.html">Contact</a></div></div>
+    </nav>
+  </header>
+
+  <main class="pt-16">
+    <section class="py-20 lg:py-32">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-2 gap-12 items-center">
+        <div class="reveal">
+          <p class="text-brand-dark text-xs font-medium tracking-[0.2em] uppercase mb-4">Our Story</p>
+          <h1 class="font-display text-5xl lg:text-6xl font-bold leading-tight">Born from<br>the earth.</h1>
+          <p class="text-muted leading-relaxed mt-6">Founded in 2018, NaturaGlow began with one belief: skincare should be as pure as nature intended, validated by science. Today, 10 million customers trust us daily.</p>
+        </div>
+        <div class="img-frame rounded-lg aspect-[4/5] reveal reveal-delay-1">
+          <img src="images/hero-serum.jpg" alt="NaturaGlow" class="w-full h-full object-cover">
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 border-y border-border bg-surface">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="reveal border border-border rounded-lg p-8 bg-white"><i data-lucide="leaf" class="w-5 h-5 text-brand-dark mb-4"></i><h3 class="font-display text-xl font-bold">Purity</h3><p class="text-muted text-sm mt-3 leading-relaxed">Organic botanicals. Zero synthetic fillers.</p></div>
+          <div class="reveal reveal-delay-1 border border-border rounded-lg p-8 bg-white"><i data-lucide="globe" class="w-5 h-5 text-brand-dark mb-4"></i><h3 class="font-display text-xl font-bold">Sustainability</h3><p class="text-muted text-sm mt-3 leading-relaxed">Recyclable glass. Carbon-neutral shipping.</p></div>
+          <div class="reveal reveal-delay-2 border border-border rounded-lg p-8 bg-white"><i data-lucide="microscope" class="w-5 h-5 text-brand-dark mb-4"></i><h3 class="font-display text-xl font-bold">Science</h3><p class="text-muted text-sm mt-3 leading-relaxed">Dermatologist-formulated. Clinically tested.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <h2 class="font-display text-3xl font-bold text-center mb-14 reveal">The team</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="text-center reveal"><img src="images/team-1.jpg" alt="Dr. Elena Vasquez" class="w-28 h-28 rounded-full object-cover mx-auto border border-border"><h3 class="font-medium mt-4">Dr. Elena Vasquez</h3><p class="text-muted text-sm">Founder & CEO</p></div>
+          <div class="text-center reveal reveal-delay-1"><img src="images/team-2.jpg" alt="James Okonkwo" class="w-28 h-28 rounded-full object-cover mx-auto border border-border"><h3 class="font-medium mt-4">James Okonkwo</h3><p class="text-muted text-sm">Head of Formulation</p></div>
+          <div class="text-center reveal reveal-delay-2"><img src="images/team-3.jpg" alt="Maya Patel" class="w-28 h-28 rounded-full object-cover mx-auto border border-border"><h3 class="font-medium mt-4">Maya Patel</h3><p class="text-muted text-sm">Sustainability</p></div>
+          <div class="text-center reveal reveal-delay-3"><img src="images/team-4.jpg" alt="David Kim" class="w-28 h-28 rounded-full object-cover mx-auto border border-border"><h3 class="font-medium mt-4">David Kim</h3><p class="text-muted text-sm">Lead Dermatologist</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-border py-10"><div class="max-w-7xl mx-auto px-6 lg:px-10 text-sm text-muted"><p>&copy; 2026 NaturaGlow</p></div></footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

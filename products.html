@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products — NaturaGlow</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { bg: '#FFFFFF', surface: '#F4F6F1', border: '#E5E5E5', muted: '#71717A', brand: { DEFAULT: '#D1D8C4', light: '#F0F4EE', muted: '#F4F6F1', dark: '#A8B89A' } }, fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Syne', 'system-ui', 'sans-serif'] } } } };
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="grain bg-brand-light text-neutral-900 antialiased">
+  <header class="site-header fixed top-0 inset-x-0 z-50 scrolled">
+    <nav class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="font-display text-lg font-bold">NaturaGlow</a>
+        <div class="hidden md:flex items-center gap-10 absolute left-1/2 -translate-x-1/2">
+          <a href="index.html" class="text-sm text-muted hover:text-neutral-900">Home</a>
+          <a href="shop.html" class="text-sm text-muted hover:text-neutral-900">Shop</a>
+          <a href="products.html" class="text-sm text-neutral-900">Products</a>
+          <a href="about.html" class="text-sm text-muted hover:text-neutral-900">About</a>
+          <a href="contact.html" class="text-sm text-muted hover:text-neutral-900">Contact</a>
+        </div>
+        <a href="shop.html" class="relative text-muted hover:text-neutral-900"><i data-lucide="shopping-bag" class="w-5 h-5"></i></a>
+        <button id="mobile-menu-btn" class="md:hidden ml-4"><i data-lucide="menu" class="w-5 h-5"></i></button>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden pb-4 border-t border-border"><div class="flex flex-col gap-3 pt-4 text-sm text-muted"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="products.html" class="text-neutral-900">Products</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></div>
+    </nav>
+  </header>
+
+  <main class="pt-16">
+    <section class="page-hero-bg py-20 lg:py-28 border-b border-border">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <p class="text-brand-dark text-xs font-medium tracking-[0.2em] uppercase mb-4">Collections</p>
+        <h1 class="font-display text-5xl lg:text-6xl font-bold">Curated rituals</h1>
+        <p class="text-muted mt-4 max-w-lg">Shop by category or explore our signature collections.</p>
+      </div>
+    </section>
+
+    <section class="py-16 lg:py-20">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-20">
+          <a href="shop.html" class="reveal group border border-border rounded-lg p-6 bg-surface hover:border-brand-dark/40 transition-colors"><i data-lucide="droplets" class="w-5 h-5 text-brand-dark mb-4"></i><h3 class="font-display font-bold">Cleansers</h3><p class="text-muted text-sm mt-1">4 products</p></a>
+          <a href="shop.html" class="reveal reveal-delay-1 group border border-border rounded-lg p-6 bg-surface hover:border-brand-dark/40 transition-colors"><i data-lucide="flask-conical" class="w-5 h-5 text-brand-dark mb-4"></i><h3 class="font-display font-bold">Serums</h3><p class="text-muted text-sm mt-1">6 products</p></a>
+          <a href="shop.html" class="reveal reveal-delay-2 group border border-border rounded-lg p-6 bg-surface hover:border-brand-dark/40 transition-colors"><i data-lucide="cloud" class="w-5 h-5 text-brand-dark mb-4"></i><h3 class="font-display font-bold">Moisturizers</h3><p class="text-muted text-sm mt-1">5 products</p></a>
+          <a href="shop.html" class="reveal reveal-delay-3 group border border-border rounded-lg p-6 bg-surface hover:border-brand-dark/40 transition-colors"><i data-lucide="sun" class="w-5 h-5 text-brand-dark mb-4"></i><h3 class="font-display font-bold">Sun Care</h3><p class="text-muted text-sm mt-1">3 products</p></a>
+        </div>
+
+        <h2 class="font-display text-3xl font-bold mb-8 reveal">Featured collections</h2>
+        <div class="grid lg:grid-cols-2 gap-5">
+          <a href="shop.html" class="product-card reveal group border border-border rounded-lg overflow-hidden bg-surface flex flex-col sm:flex-row">
+            <div class="img-frame sm:w-1/2 aspect-[4/3] sm:aspect-auto"><img src="images/bundle.jpg" alt="Morning Routine" class="product-card-img w-full h-full object-cover min-h-[200px]"></div>
+            <div class="p-8 flex flex-col justify-center"><p class="text-brand-dark text-xs uppercase tracking-wider mb-2">Collection</p><h3 class="font-display text-2xl font-bold">Morning Glow</h3><p class="text-muted text-sm mt-2">Cleanse, treat, protect — your AM ritual.</p><p class="font-semibold mt-4">From $89</p></div>
+          </a>
+          <a href="shop.html" class="product-card reveal reveal-delay-1 group border border-border rounded-lg overflow-hidden bg-surface flex flex-col sm:flex-row">
+            <div class="img-frame sm:w-1/2 aspect-[4/3] sm:aspect-auto"><img src="images/skincare-set.jpg" alt="Night Repair" class="product-card-img w-full h-full object-cover min-h-[200px]"></div>
+            <div class="p-8 flex flex-col justify-center"><p class="text-brand-dark text-xs uppercase tracking-wider mb-2">Collection</p><h3 class="font-display text-2xl font-bold">Night Repair</h3><p class="text-muted text-sm mt-2">Restore and rejuvenate while you sleep.</p><p class="font-semibold mt-4">From $95</p></div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-border py-10"><div class="max-w-7xl mx-auto px-6 lg:px-10 text-sm text-muted"><p>&copy; 2026 NaturaGlow</p></div></footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

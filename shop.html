@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — NaturaGlow</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { bg: '#FFFFFF', surface: '#F4F6F1', border: '#E5E5E5', muted: '#71717A', brand: { DEFAULT: '#D1D8C4', light: '#F0F4EE', muted: '#F4F6F1', dark: '#A8B89A' } },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Syne', 'system-ui', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="grain bg-brand-light text-neutral-900 antialiased">
+
+  <header class="site-header fixed top-0 inset-x-0 z-50 scrolled">
+    <nav class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="font-display text-lg font-bold">NaturaGlow</a>
+        <div class="hidden md:flex items-center gap-10 absolute left-1/2 -translate-x-1/2">
+          <a href="index.html" class="text-sm text-muted hover:text-neutral-900 transition-colors">Home</a>
+          <a href="shop.html" class="text-sm text-neutral-900">Shop</a>
+          <a href="products.html" class="text-sm text-muted hover:text-neutral-900 transition-colors">Products</a>
+          <a href="about.html" class="text-sm text-muted hover:text-neutral-900 transition-colors">About</a>
+          <a href="contact.html" class="text-sm text-muted hover:text-neutral-900 transition-colors">Contact</a>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="shop.html" class="relative text-muted hover:text-neutral-900"><i data-lucide="shopping-bag" class="w-5 h-5"></i><span class="absolute -top-1.5 -right-1.5 w-4 h-4 bg-neutral-900 text-white text-[10px] font-semibold rounded-full flex items-center justify-center">2</span></a>
+          <button id="mobile-menu-btn" class="md:hidden"><i data-lucide="menu" class="w-5 h-5"></i></button>
+        </div>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden pb-4 border-t border-border"><div class="flex flex-col gap-3 pt-4 text-sm text-muted"><a href="index.html">Home</a><a href="shop.html" class="text-neutral-900">Shop</a><a href="products.html">Products</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></div>
+    </nav>
+  </header>
+
+  <main class="pt-16">
+    <section class="page-hero-bg py-20 lg:py-28 border-b border-border">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <p class="text-brand-dark text-xs font-medium tracking-[0.2em] uppercase mb-4">Shop</p>
+        <h1 class="font-display text-5xl lg:text-6xl font-bold tracking-tight">All products</h1>
+        <p class="text-muted mt-4 max-w-lg">Every formula. Every ritual. Dermatologist-approved botanical skincare.</p>
+      </div>
+    </section>
+
+    <section class="py-16 lg:py-20">
+      <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <article class="product-card group border border-border rounded-lg overflow-hidden bg-surface reveal">
+            <div class="img-frame aspect-square"><img src="images/cream.jpg" alt="Hydration Boost Cream" class="product-card-img w-full h-full object-cover"></div>
+            <div class="p-5"><h3 class="font-display font-bold">Hydration Boost Cream</h3><p class="text-muted text-xs mt-1">Moisturizer</p><div class="flex justify-between items-center mt-4"><span class="font-semibold">$39</span><button class="btn-primary text-xs font-semibold px-4 py-1.5 rounded-full">Add</button></div></div>
+          </article>
+          <article class="product-card group border border-border rounded-lg overflow-hidden bg-surface reveal reveal-delay-1">
+            <div class="img-frame aspect-square"><img src="images/serum.jpg" alt="Revitalizing Face Serum" class="product-card-img w-full h-full object-cover"></div>
+            <div class="p-5"><h3 class="font-display font-bold">Revitalizing Serum</h3><p class="text-muted text-xs mt-1">Serum</p><div class="flex justify-between items-center mt-4"><span class="font-semibold">$45</span><button class="btn-primary text-xs font-semibold px-4 py-1.5 rounded-full">Add</button></div></div>
+          </article>
+          <article class="product-card group border border-border rounded-lg overflow-hidden bg-surface reveal reveal-delay-2">
+            <div class="img-frame aspect-square"><img src="images/cleansing-oil.jpg" alt="Gentle Cleansing Oil" class="product-card-img w-full h-full object-cover"></div>
+            <div class="p-5"><h3 class="font-display font-bold">Cleansing Oil</h3><p class="text-muted text-xs mt-1">Cleanser</p><div class="flex justify-between items-center mt-4"><span class="font-semibold">$32</span><button class="btn-primary text-xs font-semibold px-4 py-1.5 rounded-full">Add</button></div></div>
+          </article>
+          <article class="product-card group border border-border rounded-lg overflow-hidden bg-surface reveal reveal-delay-3">
+            <div class="img-frame aspect-square"><img src="images/hero-serum.jpg" alt="Vitamin C Drops" class="product-card-img w-full h-full object-cover"></div>
+            <div class="p-5"><h3 class="font-display font-bold">Vitamin C Drops</h3><p class="text-muted text-xs mt-1">Treatment</p><div class="flex justify-between items-center mt-4"><span class="font-semibold">$48</span><button class="btn-primary text-xs font-semibold px-4 py-1.5 rounded-full">Add</button></div></div>
+          </article>
+          <article class="product-card group border border-border rounded-lg overflow-hidden bg-surface reveal">
+            <div class="img-frame aspect-square"><img src="images/skincare-set.jpg" alt="Overnight Repair Mask" class="product-card-img w-full h-full object-cover"></div>
+            <div class="p-5"><h3 class="font-display font-bold">Repair Mask</h3><p class="text-muted text-xs mt-1">Mask</p><div class="flex justify-between items-center mt-4"><span class="font-semibold">$36</span><button class="btn-primary text-xs font-semibold px-4 py-1.5 rounded-full">Add</button></div></div>
+          </article>
+          <article class="product-card group border border-border rounded-lg overflow-hidden bg-surface reveal reveal-delay-1">
+            <div class="img-frame aspect-square"><img src="images/body-lotion.jpg" alt="Rosehip Body Lotion" class="product-card-img w-full h-full object-cover"></div>
+            <div class="p-5"><h3 class="font-display font-bold">Rosehip Lotion</h3><p class="text-muted text-xs mt-1">Body</p><div class="flex justify-between items-center mt-4"><span class="font-semibold">$28</span><button class="btn-primary text-xs font-semibold px-4 py-1.5 rounded-full">Add</button></div></div>
+          </article>
+          <article class="product-card group border border-border rounded-lg overflow-hidden bg-surface reveal reveal-delay-2">
+            <div class="img-frame aspect-square"><img src="images/product-bottle.jpg" alt="Daily SPF" class="product-card-img w-full h-full object-cover"></div>
+            <div class="p-5"><h3 class="font-display font-bold">Daily SPF</h3><p class="text-muted text-xs mt-1">Sun Care</p><div class="flex justify-between items-center mt-4"><span class="font-semibold">$42</span><button class="btn-primary text-xs font-semibold px-4 py-1.5 rounded-full">Add</button></div></div>
+          </article>
+          <article class="product-card group border border-border rounded-lg overflow-hidden bg-surface relative reveal reveal-delay-3">
+            <span class="absolute top-3 left-3 z-10 text-[10px] font-semibold uppercase tracking-wider bg-neutral-900 text-white px-2 py-1 rounded">Bundle</span>
+            <div class="img-frame aspect-square"><img src="images/bundle.jpg" alt="Complete Glow Routine" class="product-card-img w-full h-full object-cover"></div>
+            <div class="p-5"><h3 class="font-display font-bold">Glow Routine Set</h3><p class="text-muted text-xs mt-1">3-Piece</p><div class="flex justify-between items-center mt-4"><span class="font-semibold">$99</span><button class="btn-primary text-xs font-semibold px-4 py-1.5 rounded-full">Add</button></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-border py-10"><div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col sm:flex-row justify-between gap-4 text-sm text-muted"><p>&copy; 2026 NaturaGlow</p><div class="flex gap-6"><a href="index.html" class="hover:text-neutral-900">Home</a><a href="contact.html" class="hover:text-neutral-900">Contact</a></div></div></footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
