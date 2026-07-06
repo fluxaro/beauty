@@ -41,11 +41,11 @@
           <a href="contact.html" class="text-sm text-muted hover:text-neutral-900 transition-colors">Contact</a>
         </div>
         <div class="flex items-center gap-4">
-          <button class="text-muted hover:text-neutral-900 transition-colors hidden sm:block" aria-label="Search"><i data-lucide="search" class="w-5 h-5"></i></button>
-          <a href="shop.html" class="relative text-muted hover:text-neutral-900 transition-colors" aria-label="Cart">
+          <button type="button" data-search-open class="text-muted hover:text-neutral-900 transition-colors hidden sm:block" aria-label="Search"><i data-lucide="search" class="w-5 h-5"></i></button>
+          <button type="button" data-cart-open class="relative text-muted hover:text-neutral-900 transition-colors" aria-label="Cart">
             <i data-lucide="shopping-bag" class="w-5 h-5"></i>
-            <span class="absolute -top-1.5 -right-1.5 w-4 h-4 bg-neutral-900 text-white text-[10px] font-semibold rounded-full flex items-center justify-center">2</span>
-          </a>
+            <span data-cart-count class="absolute -top-1.5 -right-1.5 min-w-[16px] h-4 bg-neutral-900 text-white text-[10px] font-semibold rounded-full flex items-center justify-center px-1 hidden">0</span>
+          </button>
           <button id="mobile-menu-btn" class="md:hidden text-neutral-900" aria-label="Menu"><i data-lucide="menu" class="w-5 h-5"></i></button>
         </div>
       </div>
@@ -139,7 +139,7 @@
 
         <div class="grid lg:grid-cols-12 lg:grid-rows-2 gap-4 lg:gap-5">
           <!-- Featured large -->
-          <a href="shop.html" class="product-card reveal lg:col-span-7 lg:row-span-2 relative group block border border-border rounded-lg overflow-hidden bg-surface">
+          <article class="product-card reveal lg:col-span-7 lg:row-span-2 relative group border border-border rounded-lg overflow-hidden bg-surface">
             <div class="img-frame aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[520px]">
               <img src="images/serum.jpg" alt="Revitalizing Face Serum" class="product-card-img w-full h-full object-cover">
             </div>
@@ -147,35 +147,40 @@
               <p class="text-brand-dark text-xs uppercase tracking-wider mb-2">Bestseller</p>
               <h3 class="font-display text-2xl lg:text-3xl font-bold">Revitalizing Face Serum</h3>
               <p class="text-muted text-sm mt-2 max-w-sm">Vitamin C + botanical antioxidants for luminous, youthful skin.</p>
-              <p class="mt-4 font-semibold text-lg">$45.00</p>
+              <div class="flex items-center justify-between mt-4">
+                <p class="font-semibold text-lg">$45.00</p>
+                <button type="button" data-add-to-cart="revitalizing-serum" class="btn-primary text-xs font-semibold px-5 py-2 rounded-full">Add to Cart</button>
+              </div>
             </div>
-          </a>
+          </article>
 
-          <a href="shop.html" class="product-card reveal reveal-delay-1 lg:col-span-5 group block border border-border rounded-lg overflow-hidden bg-surface">
+          <article class="product-card reveal reveal-delay-1 lg:col-span-5 group border border-border rounded-lg overflow-hidden bg-surface">
             <div class="img-frame aspect-[4/3]">
               <img src="images/cream.jpg" alt="Hydration Boost Cream" class="product-card-img w-full h-full object-cover">
             </div>
             <div class="p-5">
               <h3 class="font-display text-lg font-bold">Hydration Boost Cream</h3>
+              <p class="text-muted text-sm mt-1">Deep moisture repair</p>
               <div class="flex items-center justify-between mt-3">
-                <p class="text-muted text-sm">Deep moisture repair</p>
                 <p class="font-semibold">$39</p>
+                <button type="button" data-add-to-cart="hydration-cream" class="btn-primary text-xs font-semibold px-4 py-1.5 rounded-full">Add</button>
               </div>
             </div>
-          </a>
+          </article>
 
-          <a href="shop.html" class="product-card reveal reveal-delay-2 lg:col-span-5 group block border border-border rounded-lg overflow-hidden bg-surface">
+          <article class="product-card reveal reveal-delay-2 lg:col-span-5 group border border-border rounded-lg overflow-hidden bg-surface">
             <div class="img-frame aspect-[4/3]">
               <img src="images/cleansing-oil.jpg" alt="Gentle Cleansing Oil" class="product-card-img w-full h-full object-cover">
             </div>
             <div class="p-5">
               <h3 class="font-display text-lg font-bold">Gentle Cleansing Oil</h3>
+              <p class="text-muted text-sm mt-1">Makeup melting cleanse</p>
               <div class="flex items-center justify-between mt-3">
-                <p class="text-muted text-sm">Makeup melting cleanse</p>
                 <p class="font-semibold">$32</p>
+                <button type="button" data-add-to-cart="cleansing-oil" class="btn-primary text-xs font-semibold px-4 py-1.5 rounded-full">Add</button>
               </div>
             </div>
-          </a>
+          </article>
         </div>
       </div>
     </section>
@@ -373,6 +378,7 @@
     </div>
   </footer>
 
+  <script src="js/cart.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

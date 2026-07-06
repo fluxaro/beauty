@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart — NaturaGlow</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { bg: '#FFFFFF', surface: '#F4F6F1', border: '#E5E5E5', muted: '#71717A', brand: { DEFAULT: '#D1D8C4', light: '#F0F4EE', muted: '#F4F6F1', dark: '#A8B89A' } },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Syne', 'system-ui', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="grain bg-brand-light text-neutral-900 antialiased">
+
+  <header class="site-header fixed top-0 inset-x-0 z-50 scrolled">
+    <nav class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="font-display text-lg font-bold">NaturaGlow</a>
+        <div class="hidden md:flex items-center gap-10 absolute left-1/2 -translate-x-1/2">
+          <a href="index.html" class="text-sm text-muted hover:text-neutral-900">Home</a>
+          <a href="shop.html" class="text-sm text-muted hover:text-neutral-900">Shop</a>
+          <a href="products.html" class="text-sm text-muted hover:text-neutral-900">Products</a>
+          <a href="about.html" class="text-sm text-muted hover:text-neutral-900">About</a>
+          <a href="contact.html" class="text-sm text-muted hover:text-neutral-900">Contact</a>
+        </div>
+        <div class="flex items-center gap-4">
+          <button type="button" data-search-open class="text-muted hover:text-neutral-900 hidden sm:block" aria-label="Search"><i data-lucide="search" class="w-5 h-5"></i></button>
+          <button type="button" data-cart-open class="relative text-muted hover:text-neutral-900" aria-label="Cart">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span data-cart-count class="absolute -top-1.5 -right-1.5 min-w-[16px] h-4 bg-neutral-900 text-white text-[10px] font-semibold rounded-full flex items-center justify-center px-1 hidden">0</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="pt-16">
+    <section class="py-16 lg:py-20">
+      <div class="max-w-3xl mx-auto px-6 lg:px-10">
+        <h1 class="font-display text-4xl lg:text-5xl font-bold mb-10">Shopping Cart</h1>
+
+        <div id="cart-page-empty" class="hidden text-center py-16 border border-border rounded-lg bg-white">
+          <i data-lucide="shopping-bag" class="w-12 h-12 text-muted mx-auto mb-4"></i>
+          <p class="text-muted mb-6">Your cart is empty</p>
+          <a href="shop.html" class="btn-primary inline-flex text-sm font-semibold px-6 py-3 rounded-full">Continue Shopping</a>
+        </div>
+
+        <div id="cart-page-content" class="hidden">
+          <div id="cart-page-items" class="space-y-4 mb-8"></div>
+
+          <div class="border border-border rounded-lg bg-white p-6 space-y-4">
+            <div class="flex justify-between text-sm">
+              <span class="text-muted">Subtotal</span>
+              <span id="cart-page-subtotal" class="font-semibold">$0.00</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-muted">Shipping</span>
+              <span id="cart-page-shipping" class="font-semibold text-brand-dark">Free</span>
+            </div>
+            <div class="flex justify-between text-lg pt-4 border-t border-border">
+              <span class="font-semibold">Total</span>
+              <span id="cart-page-total" class="font-display font-bold">$0.00</span>
+            </div>
+            <a href="checkout.html" class="btn-primary block text-center text-sm font-semibold py-3.5 rounded-full mt-2">Proceed to Checkout</a>
+            <a href="shop.html" class="block text-center text-sm text-muted hover:text-neutral-900 py-2">Continue Shopping</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-border py-10 bg-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 text-sm text-muted"><p>&copy; 2026 NaturaGlow</p></div>
+  </footer>
+
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    window.renderCartPage = function () {
+      const Cart = window.NaturaGlowCart;
+      const cart = Cart.getCart();
+      const empty = document.getElementById('cart-page-empty');
+      const content = document.getElementById('cart-page-content');
+      const items = document.getElementById('cart-page-items');
+
+      if (cart.length === 0) {
+        empty.classList.remove('hidden');
+        content.classList.add('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      content.classList.remove('hidden');
+
+      items.innerHTML = cart.map((item) => {
+        const p = Cart.PRODUCTS[item.id];
+        if (!p) return '';
+        return `
+          <div class="flex gap-4 p-4 border border-border rounded-lg bg-white" data-cart-line="${p.id}">
+            <img src="${p.image}" alt="${p.name}" class="w-20 h-20 rounded-md object-cover border border-border flex-shrink-0">
+            <div class="flex-1">
+              <p class="font-display font-bold">${p.name}</p>
+              <p class="text-muted text-xs mt-0.5">${p.category}</p>
+              <p class="font-semibold mt-2">${Cart.formatPrice(p.price * item.quantity)}</p>
+              <div class="flex items-center gap-2 mt-3">
+                <button type="button" data-qty-minus="${p.id}" class="qty-btn">−</button>
+                <span class="text-sm w-6 text-center">${item.quantity}</span>
+                <button type="button" data-qty-plus="${p.id}" class="qty-btn">+</button>
+                <button type="button" data-remove-item="${p.id}" class="ml-auto text-xs text-muted hover:text-red-600">Remove</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const subtotal = Cart.getCartTotal();
+      const shipping = subtotal >= 50 || subtotal === 0 ? 0 : 5.99;
+      const total = subtotal + shipping;
+
+      document.getElementById('cart-page-subtotal').textContent = Cart.formatPrice(subtotal);
+      document.getElementById('cart-page-shipping').textContent = shipping === 0 ? 'Free' : Cart.formatPrice(shipping);
+      document.getElementById('cart-page-total').textContent = Cart.formatPrice(total);
+
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      window.renderCartPage();
+    });
+    window.addEventListener('cart:updated', () => window.renderCartPage());
+  </script>
+</body>
+</html>

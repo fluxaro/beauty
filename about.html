@@ -23,7 +23,14 @@
           <a href="about.html" class="text-sm text-neutral-900">About</a>
           <a href="contact.html" class="text-sm text-muted hover:text-neutral-900">Contact</a>
         </div>
-        <button id="mobile-menu-btn" class="md:hidden"><i data-lucide="menu" class="w-5 h-5"></i></button>
+        <div class="flex items-center gap-4">
+          <button type="button" data-search-open class="text-muted hover:text-neutral-900 hidden sm:block" aria-label="Search"><i data-lucide="search" class="w-5 h-5"></i></button>
+          <button type="button" data-cart-open class="relative text-muted hover:text-neutral-900" aria-label="Cart">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span data-cart-count class="absolute -top-1.5 -right-1.5 min-w-[16px] h-4 bg-neutral-900 text-white text-[10px] font-semibold rounded-full flex items-center justify-center px-1 hidden">0</span>
+          </button>
+          <button id="mobile-menu-btn" class="md:hidden" aria-label="Menu"><i data-lucide="menu" class="w-5 h-5"></i></button>
+        </div>
       </div>
       <div id="mobile-menu" class="hidden md:hidden pb-4 border-t border-border"><div class="flex flex-col gap-3 pt-4 text-sm text-muted"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="products.html">Products</a><a href="about.html" class="text-neutral-900">About</a><a href="contact.html">Contact</a></div></div>
     </nav>
@@ -67,6 +74,7 @@
   </main>
 
   <footer class="border-t border-border py-10"><div class="max-w-7xl mx-auto px-6 lg:px-10 text-sm text-muted"><p>&copy; 2026 NaturaGlow</p></div></footer>
+  <script src="js/cart.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
